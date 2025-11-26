@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fotos</title>
+<style>
+    body {
+        margin: 0;
+        background: linear-gradient(135deg, #000000, #000000);
+        color: white;
+        font-family: Arial, sans-serif;
+        text-align: center;
+        padding: 40px 20px;
+        overflow-x: hidden;
+    }
+
+    h1 {
+        margin-bottom: 30px;
+        font-size: 30px;
+        text-shadow: 0 0 8px rgba(255,255,255,0.4);
+    }
+
+    .grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 25px;
+        max-width: 700px;
+        margin: 0 auto 30px auto;
+    }
+
+    .item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        cursor: pointer;
+    }
+
+    .item img {
+        width: 100%;
+        height: 250px;
+        object-fit: cover;
+        border-radius: 12px;
+        box-shadow: 0 0 12px rgba(255,255,255,0.3);
+        transition: transform 0.2s;
+    }
+
+    .item img:hover {
+        transform: scale(1.05);
+    }
+
+    .desc {
+        margin-top: 10px;
+        font-size: 16px;
+        color: #ddd;
+        max-width: 90%;
+        text-shadow: 0 0 5px rgba(255,255,255,0.3);
+    }
+
+    .star {
+        position: fixed;
+        width: 4px;
+        height: 4px;
+        background: white;
+        border-radius: 50%;
+        animation: blink 2s infinite ease-in-out;
+        opacity: 0.8;
+        box-shadow: 0 0 8px white;
+        z-index: -1;
+    }
+
+    @keyframes blink {
+        0% { opacity: 0.2; transform: scale(1); }
+        50% { opacity: 1; transform: scale(1.7); }
+        100% { opacity: 0.2; transform: scale(1); }
+    }
+
+    .lightbox {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        background: rgba(0,0,0,0.6);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        display: none;
+        z-index: 2000;
+    }
+
+    .lightbox img {
+        width: 80%;
+        max-width: 500px;
+        border-radius: 15px;
+        box-shadow: 0 0 25px white;
+        animation: zoom 0.25s ease-out;
+    }
+
+    @keyframes zoom {
+        from { transform: scale(0.6); opacity: 0; }
+        to { transform: scale(1); opacity: 1; }
+    }
+</style>
+</head>
+<body>
+
+<!-- 🎶 Música de fundo -->
+<audio id="music" src="12.mp3" autoplay loop></audio>
+
+<h1>📸 algumas fotos que eu tenho, e o significado kkk</h1>
+
+<div class="grid">
+
+    <div class="item" onclick="abrirFoto('sexto.png.jpg')">
+        <img src="sexto.png.jpg" alt="Foto 1" />
+        <div class="desc">Bom escolhi essa foto pq foi um dos momentos mais divertidos que nos tivemos, com videos brinadeiras um momento de varios que tivemos ❤️</div>
+    </div>
+
+    <div class="item" onclick="abrirFoto('feliz.png.jpg')">
+        <img src="feliz.png.jpg" alt="Foto 2" />
+        <div class="desc">Escolhi essa mais pq é a unica que ficou boa kkk e tambem usei e postei achei ela importante tambem ❤️</div>
+    </div>
+
+    <div class="item" onclick="abrirFoto('quarto.png.jpg')">
+        <img src="quarto.png.jpg" alt="Foto 3" />
+        <div class="desc">Escolhi essa pq acho que foi a ultima vez que saimos juntos, tinha acontecido algo que me deixou muito abalado e você estava cmg ❤️</div>
+    </div>
+
+    <div class="item" onclick="abrirFoto('primeiro.png.jpg')">
+        <img src="primeiro.png.jpg" alt="Foto 4" />
+        <div class="desc">E essa é bem estranha mas tem um significado foi a primeira vez que nos saimos (não foi dos melhores dates que nos ja tivemos mas tem um significado kkk) ❤️</div>
+    </div>
+
+</div>
+
+<!-- Popup -->
+<div class="lightbox" id="lightbox" onclick="fecharFoto()">
+    <img id="fotoFull" src="">
+</div>
+
+<script>
+// Criar estrelas
+for (let i = 0; i < 60; i++) {
+    let star = document.createElement("div");
+    star.classList.add("star");
+    star.style.left = Math.random() * 100 + "vw";
+    star.style.top = Math.random() * 100 + "vh";
+    star.style.animationDuration = 1 + Math.random() * 3 + "s";
+    document.body.appendChild(star);
+}
+
+// Abrir foto
+function abrirFoto(src) {
+    document.getElementById("fotoFull").src = src;
+    document.getElementById("lightbox").style.display = "flex";
+}
+
+// Fechar foto
+function fecharFoto() {
+    document.getElementById("lightbox").style.display = "none";
+}
+
+// 🔊 Forçar música iniciar no celular (Android/iPhone)
+document.addEventListener('click', () => {
+    const music = document.getElementById("music");
+    music.volume = 0.3; 
+    music.play();
+}, { once: true });
+</script>
+
+</body>
+</html>

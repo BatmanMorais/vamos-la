@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pedido de Desculpas e Declaração</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #000000, #000000);
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .container {
+      background: rgba(255, 255, 255, 0.15);
+      padding: 30px;
+      border-radius: 20px;
+      backdrop-filter: blur(10px);
+      text-align: center;
+      width: 350px;
+      position: relative;
+      box-shadow: 0 0 20px rgba(0,0,0,0.3);
+    }
+
+    h1 {
+      margin-top: 0;
+      font-size: 26px;
+      font-weight: bold;
+    }
+
+    p {
+      font-size: 18px;
+      margin-bottom: 25px;
+    }
+
+    .btn {
+      display: block;
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border-radius: 30px;
+      font-size: 18px;
+      font-weight: bold;
+      text-decoration: none;
+      color: white;
+      background: #000000;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background: #686767;
+      transform: scale(1.05);
+    }
+
+    .star {
+      position: fixed;
+      width: 5px;
+      height: 5px;
+      background: white;
+      border-radius: 50%;
+      animation: blink 2s infinite ease-in-out;
+      opacity: 0.8;
+      box-shadow: 0 0 10px white;
+      z-index: -1;
+    }
+
+    @keyframes blink {
+      0% { opacity: 0.2; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.6); }
+      100% { opacity: 0.2; transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>💌 Quero pedir desculpas (deu trabalho viu kkk) 💌</h1>
+    <p>Bom creio que isso não muda ou não vai mudar as coisas que já aconteceu e que também não vai mudar o fato de sua mãe estar com raiva de mim, mas igual eu falei pra você eu ia tentar mudar e fazer de tudo então acho que não custa tentar né kkk, eu já estava pensando em fazer isso mas eu não tinha tempo agora que eu sou vagabundo tenho tempo pra fazer, então aqui tem um pouco de nossos momentos músicas que foram importantes pra mim kkk. ❤️</p>
+
+    <a class="btn" href="fotos.html">📸 Ver fotos</a>
+    <a class="btn" href="musicas.html">🎵 Ver músicas</a>
+
+    <!-- NOVO BOTÃO -->
+    <a class="btn" href="senha.html">🔐 Surpresa</a>
+  </div>
+
+  <script>
+    for (let i = 0; i < 70; i++) {
+      let s = document.createElement("div");
+      s.classList.add("star");
+      s.style.left = Math.random() * 100 + "vw";
+      s.style.top = Math.random() * 100 + "vh";
+      s.style.animationDuration = 1 + Math.random() * 3 + "s";
+      s.style.opacity = Math.random();
+      document.body.appendChild(s);
+    }
+  </script>
+
+</body>
+</html>
+
+

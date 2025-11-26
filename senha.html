@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Senha</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #000000;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      overflow: hidden;
+    }
+
+    .box {
+      background: rgba(255,255,255,0.1);
+      padding: 30px;
+      width: 330px;
+      border-radius: 20px;
+      backdrop-filter: blur(8px);
+      text-align: center;
+      box-shadow: 0 0 25px rgba(255,255,255,0.2);
+      position: relative;
+      z-index: 2;
+    }
+
+    input {
+      width: 90%;
+      padding: 10px;
+      border-radius: 8px;
+      border: none;
+      margin-top: 10px;
+      font-size: 16px;
+    }
+
+    button {
+      margin-top: 15px;
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 25px;
+      background: #ff1a1a;
+      color: white;
+      font-size: 18px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: .3s;
+    }
+
+    button:hover {
+      background: #ff6666;
+      transform: scale(1.05);
+    }
+
+    .erro {
+      color: #ff9999;
+      margin-top: 10px;
+      height: 20px;
+    }
+
+    /* ⭐ Estrelas piscando */
+    .star {
+      position: fixed;
+      width: 4px;
+      height: 4px;
+      background: white;
+      border-radius: 50%;
+      animation: blink 2s infinite ease-in-out;
+      opacity: 0.8;
+      box-shadow: 0 0 10px white;
+      z-index: 1;
+    }
+
+    @keyframes blink {
+      0% { opacity: 0.2; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.6); }
+      100% { opacity: 0.2; transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="box">
+    <h2>🔐 Digite a senha</h2>
+    <p>Dica: <b>uma das data mais importante
+    </b><br>Ex: 00/00/0000</p>
+
+    <input type="text" id="senha" placeholder="00/00/0000">
+    <div class="erro" id="erro"></div>
+
+    <button onclick="verificar()">Confirmar</button>
+  </div>
+
+  <script>
+    function verificar() {
+      const senha = document.getElementById("senha").value;
+      const msg = document.getElementById("erro");
+
+      if (senha === "12/04/2025") {
+        window.location.href = "declaracao.html";
+      } else {
+        msg.textContent = "❌ Senha incorreta";
+      }
+    }
+
+    // Criar estrelas ao fundo
+    for (let i = 0; i < 80; i++) {
+      let s = document.createElement("div");
+      s.classList.add("star");
+      s.style.left = Math.random() * 100 + "vw";
+      s.style.top = Math.random() * 100 + "vh";
+      s.style.animationDuration = 1 + Math.random() * 3 + "s";
+      s.style.opacity = Math.random();
+      document.body.appendChild(s);
+    }
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Declaração</title>
+
+  <style>
+    body {
+      margin: 0;
+      overflow: hidden;
+      background: black;
+      font-family: Arial, sans-serif;
+      color: white;
+    }
+
+    /* Estrelas piscando */
+    .star {
+      position: fixed;
+      width: 3px;
+      height: 3px;
+      background: white;
+      border-radius: 50%;
+      animation: blink 2s infinite ease-in-out;
+      opacity: 0.5;
+      box-shadow: 0 0 6px white;
+    }
+
+    @keyframes blink {
+      0% { opacity: 0.1; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.7); }
+      100% { opacity: 0.1; transform: scale(1); }
+    }
+
+    /* Texto estilo créditos */
+    .credits-container {
+      position: absolute;
+      bottom: -100%;
+      width: 100%;
+      text-align: center;
+      animation: subir 45s linear forwards;
+      font-size: 22px;
+      line-height: 1.8;
+      padding: 20px;
+    }
+
+    @keyframes subir {
+      from { bottom: -100%; }
+      to { bottom: 100%; }
+    }
+
+    /* Música escondida */
+    audio {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Música de fundo -->
+  <audio autoplay loop>
+    <source src="12.mp3" type="audio/mp3">
+  </audio>
+
+  <!-- Texto rolando estilo créditos -->
+  <div class="credits-container">
+    💖 <b>Carta aberta pra você</b> 💖 <br><br>
+
+    Você é a minha princesa e sempre vai ser... <br>
+    Mesmo que possa que nós não esteja mais juntos... <br>
+    Voçê sempre teve e vai continuar tendo um lugar especia no meu coração... <br>
+    Peço desculpas perdão por tudo que aconteceu fui muito imaturo... <br><br>
+
+    Cada momento que eu tive com você foi unico e especial. <br>
+    Nunca foi só sobre palavras, mas sobre sentir… <br>
+    Sobre como meu coração ficava leve quando passava o tempo com você. <br><br>
+
+    Você era meu ponto de paz, minha maior certeza. <br>
+    Nada no mundo se compara ao que eu sentia por você. <br>
+    E novamente peço descupas por tudo oque eu fiz e deixei de fazer. ❤️ <br><br>
+
+    <br><br>
+    — Eu te amo mesmo sabendo que possivelmente eu não te tenha mais.  
+  </div>
+
+  <script>
+    /* Criar estrelas aleatórias */
+    for (let i = 0; i < 120; i++) {
+      let s = document.createElement("div");
+      s.classList.add("star");
+      s.style.left = Math.random() * 100 + "vw";
+      s.style.top = Math.random() * 100 + "vh";
+      s.style.animationDuration = 1 + Math.random() * 3 + "s";
+      s.style.opacity = Math.random();
+      document.body.appendChild(s);
+    }
+  </script>
+
+</body>
+</html>

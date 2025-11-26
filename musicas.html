@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Músicas</title>
+<style>
+    body {
+        margin: 0;
+        background: linear-gradient(135deg, #000000, #000000);
+        color: white;
+        font-family: Arial, sans-serif;
+        text-align: center;
+        padding-top: 70px;
+        overflow-x: hidden;
+    }
+
+    h1 {
+        font-size: 32px;
+        margin-bottom: 20px;
+        text-shadow: 0 0 10px rgba(0,0,0,0.5);
+    }
+
+    .musica {
+        margin-bottom: 35px;
+    }
+
+    .btn-musica {
+        display: block;
+        margin: 10px auto;
+        color: white;
+        font-size: 24px;
+        text-decoration: none;
+        background: rgba(255,255,255,0.15);
+        padding: 12px 25px;
+        width: 280px;
+        border-radius: 30px;
+        transition: 0.3s;
+        backdrop-filter: blur(6px);
+        box-shadow: 0 0 12px rgba(0,0,0,0.3);
+        cursor: pointer;
+    }
+
+    .btn-musica:hover {
+        transform: scale(1.07);
+        background: rgba(255,255,255,0.25);
+    }
+
+    .desc {
+        font-size: 17px;
+        color: #dcdcdc;
+        margin-top: 8px;
+        max-width: 80%;
+        margin-left: auto;
+        margin-right: auto;
+        opacity: 0.9;
+    }
+
+    /* Estrelas piscando */
+    .star {
+        position: fixed;
+        width: 5px;
+        height: 5px;
+        background: white;
+        border-radius: 50%;
+        animation: blink 2s infinite ease-in-out;
+        opacity: 0.8;
+        box-shadow: 0 0 10px white;
+        z-index: -1;
+    }
+
+    @keyframes blink {
+        0% { opacity: 0.2; transform: scale(1); }
+        50% { opacity: 1; transform: scale(1.6); }
+        100% { opacity: 0.2; transform: scale(1); }
+    }
+</style>
+</head>
+<body>
+
+    <h1>🎵 Músicas que escolhi para você 🎵</h1>
+
+    <!-- Música 1 -->
+    <div class="musica">
+        <a class="btn-musica" onclick="tocar('2025-11-25.mp3')">❤️ Música 1</a>
+        <div class="desc">Acho que essa musica é a mais importante claro um dia muito marcante e muito importante um dos dias que eu fiquei muito nervoso tambem kkk.</div>
+    </div>
+
+    <!-- Música 2 -->
+    <div class="musica">
+        <a class="btn-musica" onclick="tocar('25.mp3')">❤️ Música 2</a>
+        <div class="desc">Essa foi uma de algumas que eu ja te declarei e te mandei novamente ontem.</div>
+    </div>
+
+    <!-- Música 3 -->
+    <div class="musica">
+        <a class="btn-musica" onclick="tocar('22.mp3')">❤️ Música 3</a>
+        <div class="desc">E essa é outra que eu tambem ja te dediquei.</div>
+    </div>
+
+    <audio id="player"></audio>
+
+    <script>
+    function tocar(arquivo) {
+      let audio = document.getElementById('player');
+      audio.src = arquivo;
+      audio.play();
+    }
+
+    // Estrelas piscando
+    for (let i = 0; i < 70; i++) {
+      let s = document.createElement("div");
+      s.classList.add("star");
+      s.style.left = Math.random() * 100 + "vw";
+      s.style.top = Math.random() * 100 + "vh";
+      s.style.animationDuration = 1 + Math.random() * 3 + "s";
+      s.style.opacity = Math.random();
+      document.body.appendChild(s);
+    }
+    </script>
+
+</body>
+</html>
